@@ -425,3 +425,8 @@ Building and migrating this system across microcontroller and discrete microproc
 
 * **Challenge:** Unfiltered mechanical bounce on DIP switches and keypad contacts caused single presses to register as multiple digits, while using UART pins (`D0`/`D1`) during breadboard prototyping interfered with USB flashing.
 * **Solution:** Implemented software debounce delays (`1500H` loop iterations on the Z80; `30 ms` press/release delays on the ATmega328P) with full key-release polling (`WAIT_REL`), and isolated bus/programming lines during EEPROM flashing.
+
+### Additional Resources:
+1. [Z80 CPU Datasheet](https://www.alldatasheet.com/datasheet-pdf/view/80481/ZILOG/Z80.html)
+2. [AT28C16 EEPROM Datasheet](https://www.alldatasheet.com/datasheet-pdf/view/95094/ATMEL/AT28C16.html)
+3. [6116 RAM Datasheet](https://www.alldatasheet.com/datasheet-pdf/view/2021782/SYC/6116.html)
