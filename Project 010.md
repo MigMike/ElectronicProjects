@@ -35,6 +35,20 @@ This project evolved through three distinct architectural phases before arriving
   * `1× 4×4 Matrix Keypad` + `4× 10 kΩ` pull-up resistors
   * `1× 0.1 µF` decoupling capacitor per IC + reset circuit (`10 kΩ` resistor, `10 µF` capacitor, tactile button)
 
+### Bench Setup and Bring-Up
+
+Arrange the Z80, AT28C16 EEPROM, SRAM, and address/control logic around the shared address and data buses. Place the I/O decoder and latches between the CPU bus and the display/keypad connections. Keep the bus wiring short, connect all grounds together, and fit a `0.1 µF` decoupling capacitor close to each IC's power pins. Use a regulated `+5 V` supply for the Z80 and 74LS logic.
+
+Bring the circuit up in stages:
+
+1. With power off, check IC orientation, power and ground rails, and the reset circuit. Set the oscillator within the documented `1–4 MHz` range.
+2. Power the CPU, clock, reset, ROM, RAM, and bus-decoding section first. Check the supply voltage and confirm the clock and reset signals before connecting the peripherals.
+3. Program and verify the AT28C16 with the EEPROM programmer separately. Disconnect the programmer before placing the EEPROM on the system bus so two devices do not drive the data bus at once.
+4. Add the display latches, `74LS47` decoders, common-anode displays, and their `330 Ω` segment resistors. Then connect the keypad, row driver, column buffer, and `10 kΩ` column pull-ups.
+5. Run the calculator firmware and check display output, keypad scanning, and arithmetic operations.
+
+The [bench setup video](images/bench-setup.mp4) shows the physical arrangement.
+
 ---
 
 ### Memory Map
